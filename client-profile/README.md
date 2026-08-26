@@ -1,73 +1,51 @@
 # Client profile and operational baseline
 
-Keep one profile and baseline per client. It records client context and normal behavior. Each playbook lists the fields it needs.
+Keep one profile and baseline per client. Start with core facts, then add verified context when onboarding, investigations, or client reviews reveal information worth reusing.
+
+Record context that can change classification, scope, containment, or escalation. Add category-specific detail only when it is relevant to the client's environment and alert coverage. Do not duplicate the client's full CMDB, identity inventory, ticket backlog, or case records.
 
 This public repository contains the template only. Completed profiles with live client identities, ranges, systems, contacts, or case details belong in the approved storage location for that client.
 
-Give time-sensitive facts a source and review date. Automated closure and tuning require current, verified information.
+Give time-sensitive facts a source and review date. Revalidate or remove outdated information.
 
-## 1. Organization and responsibilities
+## 1. Contacts and responsibilities
 
+- Primary, backup, and after-hours security and IT contacts, including escalation paths
 - IT, IAM, endpoint, security, helpdesk, privacy, and project responsibilities
-- External administrators, service providers, and consultants
-- Separation-of-duty and change-control expectations
-- Primary, backup, and after-hours contacts by function
+- External administrators, service providers, and consultants, including their authorized scope
+- Separation-of-duty, change-control, and security-reporting workflows
 
-## 2. Identities and privileged access
+## 2. Identity and access
 
-- Administrative roles, responsible teams, and expected named or service identities
-- PIM, MFA, break-glass, and privileged-access workflows
-- Administrative devices, network paths, and maintenance windows
-- Normal onboarding, offboarding, role-change, and account-recovery processes
+- Administrative roles, authorized administrators, service accounts, and responsible teams
+- PIM, MFA, break-glass, Conditional Access, privileged-access, and account-recovery workflows
+- Expected authentication methods, familiar locations, managed-device patterns, failure timing, lockouts, and legacy activity
+- Employee, contractor, guest, test-account, and service-account lifecycle processes, including sponsors, access duration, and reviews
 
-## 3. Authentication patterns
+## 3. Network, devices, and software
 
-- Supported authentication and MFA methods
-- Normal failure volume and failure-to-success timing by user population
-- Expected service accounts, legacy clients, lockouts, and recovery activity
-- Familiar locations and managed-device patterns
+- Corporate, VPN, office, remote-work, and partner ranges, plus expected travel, remote-access patterns, and exposed or legacy systems
+- Managed platforms, ownership, naming, enrollment, support, update, and replacement workflows
+- Expected local identities, privileged groups, administrative devices, and management paths
+- Security-relevant approved software, scripts, administration tools, signers, process relationships, and network destinations
+- Email, browser, endpoint, and network security controls, including known coverage limits
 
-## 4. Network and location
-
-- Corporate, VPN, office, remote-work, and partner ranges
-- Expected travel and remote-access patterns
-- Externally exposed and legacy systems
-- Owner and expiration for every temporary network or location exception
-
-## 5. Devices and software
-
-- Managed platforms and ownership
-- Enrollment, provisioning, remote-management, support, update, and replacement workflows
-- Expected local identities and privileged groups
-- Approved software, scripts, administration tools, signers, processes, and network destinations
-
-## 6. Applications and automation
+## 4. Applications, automation, and data
 
 - Important applications, service principals, owners, and current status
-- Approved deployment pipelines and credential administrators
-- Credential type, lifetime, storage, and rotation standards
-- Expected permissions, consent, application roles, and automation identities
+- Approved deployment pipelines, automation identities, credential administrators, storage, and rotation practices
+- Expected permissions, consent, application roles, and access patterns
+- Important or high-risk data repositories, classifications, sharing audiences, transfer patterns, and approved external destinations
 
-## 7. Data and collaboration
+## 5. Current operational context
 
-- Role-appropriate access, sharing audiences, and external destinations
-- Typical transfer volume, frequency, and workflow
-- Approved migration, backup, legal-discovery, and collaboration activity
+- Active projects, migrations, deployments, maintenance, simulations, testing, and seasonal activity
+- Expected change records, deployment rings, access packages, and project windows that may explain alerts
 
-## 8. Operational cycles and lifecycle workflows
+## 6. Exceptions and telemetry gaps
 
-- Guest, contractor, employee, test-account, and service-account lifecycle processes
-- Active migrations, deployments, maintenance, simulations, and project windows
-- Seasonal activity
-- Expected change records, deployment rings, access packages, and expiration practices
+- Verified exceptions, including the behavior, owner, evidence, scope, start date, expiration date, and review date
+- Missing or unreliable telemetry and detection gaps that affect investigations
+- Unresolved baseline questions that materially affect triage, with an owner and next review date
 
-## 9. Known exceptions
-
-For each exception, record the behavior, owner, evidence, scope, start date, expiration date, and review date. Revalidate or retire it by the review date.
-
-## 10. Historical lessons and open actions
-
-- Past incidents and configuration problems
-- Known detection gaps
-- Previous tuning changes and their outcomes
-- Open follow-up actions, owners, and due dates
+Revalidate or retire each exception by its review date.
