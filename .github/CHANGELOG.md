@@ -2,13 +2,15 @@
 
 ## Unreleased
 
+## 1.1.0 — 2026-08-26
+
 - Renamed the project to Multi-Client SOC Operations Framework to reflect its broader investigation, response, and improvement scope.
-- Clarified that the operational alert taxonomy routes investigations and complements MITRE ATT&CK®.
-- Added evidence-conditional ATT&CK mapping guidance to every category playbook.
+- Clarified that the operational alert taxonomy routes investigations and complements MITRE ATT&CK®, with evidence-conditional mapping guidance in every category playbook.
+- Restored operational detail in the case studies, corrected documented outcomes and classifications, and distinguished historical threat indicators from protected client data.
+- Simplified incident closure around the work actually performed and limited tuning review to recurring patterns raised for team consideration.
+- Restored concise operational outreach language and added a user-interaction confirmation template.
+- Simplified the client profile baseline into six practical sections that can be expanded as verified context becomes useful.
 - Extended repository validation to require mapping guidance and catch ATT&CK link ID mismatches.
-- Limited tuning review to recurring patterns accepted by the team instead of making it part of every closure.
-- Clarified classification for blocked malicious activity and for matters reported outside Microsoft Sentinel.
-- Distinguished historical external threat indicators from protected client-specific data.
 
 ## 1.0.0 — 2026-08-17
 
