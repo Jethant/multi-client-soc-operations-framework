@@ -52,3 +52,20 @@ _Im_NetworkSession
 | join kind=inner PortCounts on SrcIpAddr, TimeGenerated
 | where AttemptedPortsCount > PortScanThreshold| where AttemptedPortsCount > PortScanThreshold
 ```
+
+## Outstanding CVEs grouped by device out of a list
+```kusto
+let targetcves = dynamic([
+"CVE-####-#####", "CVE-####-#####"
+]);
+DeviceTvmSoftwareVulnerabilities
+| where CveId in (targetcves)
+| summarize
+    DeviceName = any(DeviceName),
+    CVEs = make_set(CveId, 200),
+    Vendors = make_set(SoftwareVendor, 200),
+    Products = make_set(SoftwareName, 200),
+    SeverityLevels = make_set(VulnerabilitySeverityLevel, 20)
+    by DeviceId
+| order by DeviceName asc
+```
