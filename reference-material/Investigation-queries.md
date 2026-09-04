@@ -35,23 +35,20 @@ DeviceEvents
 | order by TimeGenerated desc
 ```
 
-## Potential port scan from a public source
+## Potential port scan activity on a device
 
-Tune the time bin and threshold for the environment. Validate direction and authorized scanner ranges before operational use.
 
 ```kusto
-let Lookback = 1h;
-let BinSize = 5m;
+set query_now = datetime();
 let PortScanThreshold = 50;
+let PortCounts =
+    _Im_NetworkSession
+    | where ipv4_is_private(SrcIpAddr) == false
+    | summarize AttemptedPortsCount = dcount(DstPortNumber)
+        by SrcIpAddr, TimeGenerated = bin(TimeGenerated, 5m);
 _Im_NetworkSession
-| where TimeGenerated >= ago(Lookback)
-| where isnotempty(SrcIpAddr) and isnotempty(DstIpAddr)
 | where ipv4_is_private(SrcIpAddr) == false
-| summarize AttemptedPorts = dcount(DstPortNumber),
-            DestinationCount = dcount(DstIpAddr),
-            FirstSeen = min(TimeGenerated),
-            LastSeen = max(TimeGenerated)
-    by SrcIpAddr, bin(TimeGenerated, BinSize)
-| where AttemptedPorts > PortScanThreshold
-| order by AttemptedPorts desc
+| extend TimeGenerated = bin(TimeGenerated, 5m)
+| join kind=inner PortCounts on SrcIpAddr, TimeGenerated
+| where AttemptedPortsCount > PortScanThreshold| where AttemptedPortsCount > PortScanThreshold
 ```
