@@ -15,10 +15,11 @@ Anything submitted to a lookup site, sandbox, or AI service leaves the client en
 - [WhatIsMyIPAddress](https://whatismyipaddress.com/)
 - Use the organization's approved threat-intelligence platform when available.
 
-## URL, file, and hash analysis
+## URL, file, Email, and hash analysis
 
 - [VirusTotal](https://www.virustotal.com/gui/home/upload)
 - [URLVoid](https://www.urlvoid.com/)
+- [EmailChecker](https://www.email-checker.net)
 
 ## Malware sandboxing
 
